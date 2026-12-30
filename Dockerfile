@@ -1,5 +1,4 @@
 FROM oven/bun:1.2.21-alpine AS deps
-ARG UID=1000
 
 WORKDIR /app
 
@@ -13,15 +12,14 @@ WORKDIR /app
 ENV DEFAULT_OUTPUT=/downloads \
     NODE_ENV=production
 
-RUN adduser -u "$UID" app -G "users" && \
-    mkdir -p /downloads /app/data && \
-    chown app:users /downloads /app/data
+RUN mkdir -p /downloads /app/data && \
+    chown bun:users /downloads /app/data
 
 COPY --from=deps --chown=app:users /app/node_modules ./node_modules
-COPY --chown=app:users package.json bun.lock ./
-COPY --chown=app:users src ./src
+COPY --chown=bun:users package.json bun.lock ./
+COPY --chown=bun:users src ./src
 
-USER app
+USER bun
 
 ENTRYPOINT ["bun", "src/main.ts"]
 CMD []

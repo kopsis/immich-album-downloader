@@ -1,0 +1,15 @@
+* Clone repo to user dir on largo
+
+* Build
+
+'''
+docker buildx build -t kopsis/immich-album-downloader:latest .
+'''
+
+* Upload to dockerhub
+
+'''
+docker login
+docker push kopsis/immich-album-downloader:latest
+'''
+
