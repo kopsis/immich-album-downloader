@@ -13,7 +13,7 @@ WORKDIR /app
 ENV DEFAULT_OUTPUT=/downloads \
     NODE_ENV=production
 
-RUN adduser -u "$UID" app -G users && \
+RUN adduser -u "$UID" app -G "users" && \
     mkdir -p /downloads /app/data && \
     chown app:users /downloads /app/data
 
